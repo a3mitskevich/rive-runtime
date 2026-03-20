@@ -13,7 +13,8 @@ ScriptInputViewModelProperty::~ScriptInputViewModelProperty()
     auto obj = scriptedObject();
     if (obj != nullptr)
     {
-        obj->removeProperty(this);
+        // TODO: fix error
+        // obj->removeProperty(this);
     }
 }
 
