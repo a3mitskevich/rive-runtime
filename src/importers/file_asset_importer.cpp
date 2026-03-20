@@ -4,6 +4,7 @@
 #include "rive/file_asset_loader.hpp"
 #include "rive/span.hpp"
 #include <cstdint>
+#include <cstdio>
 
 using namespace rive;
 
@@ -20,8 +21,18 @@ FileAssetImporter::FileAssetImporter(FileAsset* fileAsset,
 void FileAssetImporter::onFileAssetContents(
     std::unique_ptr<FileAssetContents> contents)
 {
-    // we should only ever be called once
-    assert(!m_content);
+    if (m_content)
+    {
+        fprintf(stderr,
+                "WARNING: duplicate content for file asset \"%s\" "
+                "(type=%s, id=%u, uniqueName=\"%s\", cdn=\"%s\"). "
+                "Overwriting previous content.\n",
+                m_fileAsset->name().c_str(),
+                m_fileAsset->fileExtension().c_str(),
+                m_fileAsset->assetId(),
+                m_fileAsset->uniqueName().c_str(),
+                m_fileAsset->cdnUuidStr().c_str());
+    }
     m_content = std::move(contents);
 }
 
